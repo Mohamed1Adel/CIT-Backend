@@ -8,6 +8,7 @@ const programSchema = mongoose.Schema({
   packInclude: String,
   termsAndConditions: String,
   cancelationPolices: String,
+  starting: String,
   images: [
     {
       img_url: String,
