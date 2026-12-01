@@ -9,6 +9,7 @@ const dayTourSchema = mongoose.Schema({
   box8: String,
   box9: String,
   box10: String,
+  starting: String,
   images: [
     {
       img_url: String,
