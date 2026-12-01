@@ -8,6 +8,7 @@ const outboundSchema = mongoose.Schema({
   box8: String,
   box9: String,
   box10: String,
+  starting: String,
   termsAndConditions: String,
   packInclude: String,
   packExclude: String,
