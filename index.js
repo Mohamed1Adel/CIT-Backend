@@ -14,6 +14,7 @@ const MainSliderImages = require("./models/mainSliderImages");
 const TransportationSliderImages = require("./models/transportationSliderImages");
 const HajjOmrahSliderImages = require("./models/hajjOmrahSliderImages");
 const Program = require("./models/program");
+const Review = require("./models/review");
 app.use(cors());
 // app.use(cors({
 //   origin: '*', 
@@ -373,6 +374,78 @@ app.post("/login",async(req,res)=>{
     } catch (e) {
       console.log("error while reading Program of id ", id);
       return res.send("error");
+    }
+  });
+}
+
+{
+  // Reviews section
+
+  app.post("/addReview", async (req, res) => {
+    try {
+      const review = await Review.create(req.body);
+      res.status(201).json(review);
+    } catch (error) {
+      res.status(400).json({
+        message: error.message || "Could not add review",
+      });
+    }
+  });
+
+  app.get("/getAllReviews", async (req, res) => {
+    try {
+      const reviews = await Review.find().sort({ createdAt: -1 });
+      res.json(reviews);
+    } catch (error) {
+      res.status(500).json({
+        message: error.message || "Could not load reviews",
+      });
+    }
+  });
+
+  app.get("/getReviewDetails/:id", async (req, res) => {
+    try {
+      const review = await Review.findById(req.params.id);
+      if (!review) {
+        return res.status(404).json({ message: "Review not found" });
+      }
+      res.json(review);
+    } catch (error) {
+      res.status(400).json({
+        message: error.message || "Could not load review",
+      });
+    }
+  });
+
+  app.patch("/updateReviewDetails/:id", async (req, res) => {
+    try {
+      const review = await Review.findByIdAndUpdate(
+        req.params.id,
+        req.body,
+        { new: true, runValidators: true }
+      );
+      if (!review) {
+        return res.status(404).json({ message: "Review not found" });
+      }
+      res.json(review);
+    } catch (error) {
+      res.status(400).json({
+        message: error.message || "Could not update review",
+      });
+    }
+  });
+
+  app.delete("/deleteReview/:id", async (req, res) => {
+    try {
+      const result = await Review.deleteOne({ _id: req.params.id });
+      if (result.deletedCount === 0) {
+        return res.status(404).json({ message: "Review not found" });
+      }
+      res.json({ deletedCount: result.deletedCount });
+    } catch (error) {
+      res.status(400).json({
+        message: error.message || "Could not delete review",
+      });
     }
   });
 }
